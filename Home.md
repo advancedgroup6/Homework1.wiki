@@ -62,8 +62,8 @@ Develop a messaging application based on beacons. User can send and receive mess
  Majorminor - type:String,required:true
  Category - type:String,unique:true,required:true
 
-        2. Collection name:'users'
- 	Columns:
+ 2. Collection name:'users'
+ Columns:
  Name - type:String,required:true
  emailID - type:String,unique:true,required:true
  password- type:String,required:true
