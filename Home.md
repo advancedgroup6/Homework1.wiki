@@ -1,53 +1,57 @@
 # Report
 # Homework 1
 # Group 6
-# (Rumit Singh Tuteja, Swati Jha, Sakshi Shrivastava)
-
-### Description:
-
-### The project involves development of both front and back end of a mobile application. The application is a messaging app utilizing the power of beacons. The app allows the user to send and receive messages when they are in proximity of a beacon. The user can see messages in his inbox sorted on the basis of proximity with different beacons and then on the basis of message sent date and time. The user can view messages sent by other users when he is in the same region from where the message was sent. Also, he can reply to the received messages. 
-
-### Server End:
-
-### API: The APIs are developed using Node JS.
-### Database: The database is developed using MongoDB
-
+# (Rumit Singh Tuteja, Swati Jha and Sakshi Shrivastava)
+ 
 ### DB schema: 
 
-### Following is the db schema:
+### The DB schema that we have designed includes 4 tables. 3 tables namely grocery, lifestyle, and produce are to store the products with their discount and price details. The 4th table is used to map the uuid with the tables of their corresponding region. 
 
-### Collection name: 'region'
-### Columns: 
-### Majorminor - type:String,required:true
-### Category - type:String,unique:true,required:true
+### Following is the coding sample:
 
-###        2. Collection name:'users'
-### 	Columns:
-### Name - type:String,required:true
-### emailID - type:String,unique:true,required:true
-### password- type:String,required:true
-###       3. Collection name: 'messages'
-### 	Columns:
-### Sender - type:String
-### Receiver -  type:String
-### Date - type:Date
-### isRead - {type:Boolean
-### isLocked - type:Boolean
-### Msg - type:String
-### Region - type:String
-### Majorminor - type:String
+### var regionSchema = new Schema({
+###   majorminor: {type:String,required:true},
+###   category:{type:String,unique:true,required:true}
+### }, {collection:'region'});
 
+### var grocerySchema = new Schema({
+###   discount: {type:String},
+###   name:{type:String},
+###   photo: {type:String},
+###   price:{type:Number},
+###   region:{type:String}
+### }, {collection:'grocery'});
+### var lifestyleSchema = new Schema({
+###   discount: {type:String},
+###   name:{type:String},
+###   photo: {type:String},
+###   price:{type:Number},
+###   region:{type:String}
+### }, {collection:'lifestyle'});
+### var produceSchema = new Schema({
+###   discount: {type:String},
+###   name:{type:String},
+###   photo: {type:String},
+###   price:{type:Number},
+###   region:{type:String}
+### }, {collection:'produce'});
 
 ### API Description: 
 
-### We created the following services. 
+### We created two services, both get services, to return the data. 
 
-### sendMsg: this API passes the major, minor, sender ID, receiver ID, and message to the server. Its used to post a message.
-### getAllMsgs: This API is called to retrieve all messages for the user.
-### getAllRegions: This API is called to retrieve all regions in proximity to the user.
-### getAllRegions: This API is called to retrieve all regions in proximity to the user.
-### getAllUsers: This API is called to retrieve the list of all user while the user is composing a message.
-### /getMessages/:receiverID: This API is called to retrieve the list of all messages for the logged in user.
-### /updateMsgLock/:msgid: This API is called to update the status of a message as unlocked.
-### updateMsgRead/:msgid: This API is called to update the status of a message as read.
-### deleteMsg/:msgid: This API is called to delete a message.
+### getProducts/:id: this API passes the major and minor of the beacon as a parameter and returns the data for corresponding region in response.
+### getAllProducts: This API is called when no beacon is detected in the region and returns data corresponding to all regions in response.
+
+### Algorithm description:
+
+### To avoid the oscillation when the user approaches a spot where two beacons are at the same proximity we tried few algorithms and methods but none of them worked for us. At last we added a scan period of 3 seconds for the beacon manager to add a delay in scanning for the beacons. This method seemed to have worked the best for us. 
+
+### 1. We have set the scan period for 3 seconds so that we avoid oscillation every one second.
+### 2. For every scan we are calculating the distance for every signal and storing the result in the map with key as majorid+minor id and value as distance. 
+### Distance is calculated based on the below formula.
+
+### private double getDistance(int measuredPower, int rssi) {
+###   return Math.pow(10d, ((double) measuredPower - rssi) / (10 * 2));
+### }
+### So for every scan we check the new distance with the old one and only if it is greater than 3 we are updating the list.
