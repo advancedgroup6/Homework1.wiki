@@ -83,30 +83,30 @@ Develop a messaging application based on beacons. User can send and receive mess
 
  We created the following services. 
 
-###  sendMsg: this API passes the major, minor, sender ID, receiver ID, and message to the server. Its used to post a message.
-### ### getAllMsgs: This API is called to retrieve all messages for the user.
-### ### /getAllRegions/token/emailID: This API is called to retrieve all regions in proximity to the user.
-### ### getAllUsers/token/emailID: This API is called to retrieve the list of all user while the user is composing a message.
-### ### /getMessages/receiver/token: This API is called to retrieve the list of all messages for the logged in user.
-### ### /updateMsgs/receiver/majorminor/token: This API is called to update the status of a message as unlocked.
-### ### /updateMsgRead/msgid/token/emailID: This API is called to update the status of a message as read.
-### ### /deleteMsg/msgid/token/emailID: This API is called to delete a message.
+  sendMsg: this API passes the major, minor, sender ID, receiver ID, and message to the server. Its used to post a message.
+  getAllMsgs: This API is called to retrieve all messages for the user.
+  /getAllRegions/token/emailID: This API is called to retrieve all regions in proximity to the user.
+  getAllUsers/token/emailID: This API is called to retrieve the list of all user while the user is composing a message.
+  /getMessages/receiver/token: This API is called to retrieve the list of all messages for the logged in user.
+  /updateMsgs/receiver/majorminor/token: This API is called to update the status of a message as unlocked.
+  /updateMsgRead/msgid/token/emailID: This API is called to update the status of a message as read.
+  /deleteMsg/msgid/token/emailID: This API is called to delete a message.
 
-### Front End:
-### 1) Front end is developed in android.
-### 2) The user can sign-in and register/sign up.
-### 3) Once the user is signed in he/she can view the messages that have been posted by other users from different regions.
-### 4) The user can reply to those messages or create a new message and post it for any region.
-### 5) The user can also delete unnecessary messages.
-### 6) Once the user stays in a region for more than 10 seconds all the messages for that region are unlocked.
+ ###Front End:
+ 1) Front end is developed in android.
+ 2) The user can sign-in and register/sign up.
+ 3) Once the user is signed in he/she can view the messages that have been posted by other users from different regions.
+ 4) The user can reply to those messages or create a new message and post it for any region.
+ 5) The user can also delete unnecessary messages.
+ 6) Once the user stays in a region for more than 10 seconds all the messages for that region are unlocked.
 
-### Tasks Completed:
-### 1) User Sign Up and login.
-### 2) Loading and parsing messages(Inbox Activity).
-### 3) Read message activity.
-### 4) Compose message activity.
-### 5) EC2 deployment.
-### 6) JWT token authentication.
+ ###Tasks Completed:
+ 1) User Sign Up and login.
+ 2) Loading and parsing messages(Inbox Activity).
+ 3) Read message activity.
+ 4) Compose message activity.
+ 5) EC2 deployment.
+ 6) JWT token authentication.
 
 
-### Youtube:https://www.youtube.com/watch?v=idXRhM1NBj8&feature=youtu.be
+ ###Youtube:https://www.youtube.com/watch?v=idXRhM1NBj8&feature=youtu.be
